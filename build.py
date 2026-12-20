@@ -177,7 +177,7 @@ def build():
     if SITE.exists():
         shutil.rmtree(SITE)
     for pattern in (
-        "style.css", "icons/*", "covers/*.webp", "video/*/cover.jpg",
+        "style.css", "icons/*", "covers/*.webp", "covers/*.jpg", "video/*/cover.jpg",
         "video/*/images/*", "video/*/demos/runtime/*.css", "video/*/demos/runtime/*.js",
         "demos/*.css", "demos/*.js",
     ):
