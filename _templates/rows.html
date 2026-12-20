@@ -1,0 +1,3 @@
+{% for item in articles %}
+<a class="row article-row" href="{{ assets }}{{ item.url }}"><div><small>{{ item.date_label }}</small><h3>{{ item.title }}</h3></div></a>
+{% endfor %}

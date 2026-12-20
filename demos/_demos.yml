@@ -1,0 +1,28 @@
+- page: coins.html
+  source: 01_coin_flips_distribution_animation.html
+  title: Распределение числа орлов
+  description: Симуляция многократных подбрасываний нескольких монет и формирование графика количества выпавших орлов.
+- page: probability.html
+  source: 02_compare_coin_flip_probabilities.html
+  title: Влияние вероятности на форму распределения
+  description: Сравните, как меняется форма колокола распределения, если менять вероятность выпадения орла.
+- page: sum.html
+  source: 03_compare_random_sum_distributions.html
+  title: Распределение суммы случайных чисел
+  description: Исследуйте изменение среднего и стандартного отклонения при изменении количества чисел и диапазона.
+- page: limit.html
+  source: 04_central_limit_theorem.html
+  title: Центральная предельная теорема
+  description: Интерактивная демонстрация работы ЦПТ при разных наборах параметров и выборках.
+- page: giraffe.html
+  source: 05_giraffe_neck_evolution.html
+  title: Эволюция шеи жирафа
+  description: Наблюдайте, как меняется распределение длины шеи жирафов в процессе естественного отбора.
+- page: inheritance.html
+  source: 06_polygenic_trait_inheritance.html
+  title: Наследование полигенных признаков
+  description: Распределение количественного признака у ребёнка в зависимости от значений этого признака у родителей.
+- page: height.html
+  source: 07_polygenicity_height.html
+  title: 'Полигенность: рост'
+  description: Посмотрите, как множество генетических вариантов с небольшим эффектом формируют распределение роста.

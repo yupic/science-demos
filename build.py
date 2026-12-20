@@ -1,0 +1,250 @@
+"""Build the GitHub Pages artifact in _site/ with python build.py."""
+
+import re
+import shutil
+from pathlib import Path
+
+import yaml
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markdown_it import MarkdownIt
+
+
+ROOT = Path(__file__).resolve().parent
+VIDEO = ROOT / "video"
+METAPHOR_TITLE = "Объяснение, которое перевернёт ваше понимание аутизма"
+ARTICLES = ROOT / "articles"
+PODCAST_SCRIPT_NOTE = (
+    "В записи я местами отступаю от сценария, поэтому текст и речь совпадают "
+    "не на 100%, но все идеи сохраняются."
+)
+SITE = ROOT / "_site"
+templates = Environment(
+    loader=FileSystemLoader([ROOT / "_templates", ROOT]),
+    autoescape=True,
+    undefined=StrictUndefined,
+    keep_trailing_newline=True,
+)
+templates.globals.update(
+    metaphor_title=METAPHOR_TITLE,
+    podcast_script_note=PODCAST_SCRIPT_NOTE,
+    assets="",
+    series_title="Почему с психикой всё так сложно?",
+    series_subtitle="Простые вопросы и сложные ответы на понятных каждому примерах",
+)
+
+
+def shift_headings(state):
+    """Reserve h1 for the page title supplied by the template."""
+    for token in state.tokens:
+        if token.type in ("heading_open", "heading_close"):
+            token.tag = f"h{min(int(token.tag[1:]) + 1, 6)}"
+
+
+def paragraph_spacing(state):
+    """Keep extra blank lines between top-level paragraphs and blockquotes."""
+    lines = state.src.split("\n")
+    previous_end = None
+    for token in state.tokens:
+        if token.level != 0 or token.nesting == -1:
+            continue
+        if token.type not in ("paragraph_open", "blockquote_open") or not token.map:
+            previous_end = None
+            continue
+        start, end = token.map
+        if previous_end is not None:
+            gap = start - previous_end
+            if gap > 1 and all(not line.strip() for line in lines[previous_end:start]):
+                token.attrSet("style", f"margin-top: {gap}em")
+        previous_end = end
+
+
+markdown = MarkdownIt().enable("table")
+markdown.core.ruler.after("block", "shift_headings", shift_headings)
+markdown.core.ruler.after("block", "paragraph_spacing", paragraph_spacing)
+
+
+def chapter_count(count):
+    word = "глав"
+    if not 11 <= count % 100 <= 14:
+        if count % 10 == 1:
+            word = "глава"
+        elif count % 10 in (2, 3, 4):
+            word = "главы"
+    return f"{count} {word}"
+
+
+def load_text(path):
+    start, metadata, body = path.read_text(encoding="utf-8").split("---\n", 2)
+    if start:
+        raise ValueError(f"Expected YAML front matter in {path}")
+    fields = yaml.safe_load(metadata)
+    fields.setdefault("author", "Юрий Пищальников")
+    if fields.get("license", "CC-BY-NC-4.0") != "CC-BY-NC-4.0":
+        raise ValueError(f"Unsupported license for the article template: {path}")
+    fields.setdefault("license_url", "https://creativecommons.org/licenses/by-nc/4.0/deed.ru")
+    fields["license_label"] = "CC BY-NC 4.0"
+    if "chapter" not in fields:
+        fields["date"] = str(fields["date"])
+        fields.setdefault("date_label", fields["date"])
+    return {
+        **fields,
+        "url": path.relative_to(ROOT).with_suffix(".html").as_posix(),
+        "body": markdown.render(body),
+    }
+
+
+def render_metaphor_script(source):
+    tokens = markdown.parse(source)
+    toc = []
+    for i, token in enumerate(tokens):
+        if token.type != "heading_open":
+            continue
+        depth = int(token.tag[1:]) - 2
+        title = tokens[i + 1].content
+        # Match the published Jekyll IDs, including two spaces around a removed dash.
+        anchor = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+        token.attrSet("id", anchor)
+        toc.append("    " * depth + f"- [{title}](#{anchor})")
+    return (
+        '<details class="script-toc" id="оглавление"><summary>Оглавление</summary>'
+        + markdown.render("\n".join(toc))
+        + "</details>\n"
+        + markdown.renderer.render(tokens, markdown.options, {})
+    )
+
+
+def output(path):
+    dest = SITE / path.relative_to(ROOT)
+    if dest.exists():
+        raise ValueError(f"Duplicate output: {dest}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    return dest
+
+
+def build_demos(demo_dir, episode=None):
+    assets = "../" * len(demo_dir.relative_to(ROOT).parts)
+    manifest = demo_dir / "_demos.yml"
+    demos = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+    wrapper = templates.get_template("demonstration.html")
+    favicon = templates.get_template("favicon.html").render(assets=assets)
+    seen = set()
+    for demo in demos:
+        page = demo["page"]
+        if not re.fullmatch(r"[a-z0-9-]+\.html", page) or page in seen or page == "index.html":
+            raise ValueError(f"Invalid demonstration page in {manifest}: {page}")
+        seen.add(page)
+        source = demo_dir / demo["source"]
+        target = demo_dir / page
+        if source.parent != demo_dir or not source.is_file():
+            raise ValueError(f"Missing demonstration: {source}")
+        standalone = source.read_text(encoding="utf-8")
+        standalone = standalone.replace("</head>", favicon + "\n</head>", 1)
+        output(source).write_text(standalone, encoding="utf-8")
+        html = wrapper.render(assets=assets, episode=episode, demo=demo)
+        output(target).write_text(html, encoding="utf-8")
+    return demos
+
+
+def build_section(folder, demos=()):
+    assets = "../" * len(folder.relative_to(ROOT).parts)
+    template = (folder / "_page.jinja").relative_to(ROOT).as_posix()
+    html = templates.get_template(template).render(assets=assets, demos=demos)
+    output(folder / "index.html").write_text(html, encoding="utf-8")
+
+
+def build_redirects():
+    targets = {
+        "04-metaphor/index.html": "../video/04/index.html",
+        "04-metaphor/script.html": "../video/04/script.html",
+        "giraffe_neck_evolution.html": "demos/05_giraffe_neck_evolution.html",
+    }
+    for path in (VIDEO / "04/demos").glob("demo-*.html"):
+        targets[f"04-metaphor/{path.name}"] = f"../video/04/demos/{path.name}"
+    for path in (SITE / "demos").glob("*.html"):
+        targets[f"unreleased/{path.name}"] = f"../demos/{path.name}"
+    template = templates.get_template("redirect.html")
+    for name, target in targets.items():
+        dest = output(ROOT / name)
+        if not (dest.parent / target).is_file():
+            raise ValueError(f"Missing redirect target: {target}")
+        html = template.render(target=target, assets="../" * len(Path(name).parent.parts))
+        dest.write_text(html, encoding="utf-8")
+
+
+def build():
+    if SITE.resolve() != SITE:
+        raise ValueError("Expected a local _site directory")
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    for pattern in (
+        "style.css", "icons/*", "covers/*.webp", "video/*/cover.jpg",
+        "video/*/images/*", "video/*/demos/runtime/*.css", "video/*/demos/runtime/*.js",
+        "demos/*.css", "demos/*.js",
+    ):
+        for path in ROOT.glob(pattern):
+            if path.is_file():
+                shutil.copyfile(path, output(path))
+
+    for image in (ARTICLES / "images").glob("*"):
+        if image.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".svg"}:
+            shutil.copyfile(image, output(image))
+
+    texts = [load_text(path) for path in ARTICLES.glob("*.md")]
+    texts = [text for text in texts if not text.get("fragment")]
+    chapters = sorted(
+        (text for text in texts if "chapter" in text), key=lambda text: text["chapter"]
+    )
+    articles = sorted(
+        (text for text in texts if "chapter" not in text),
+        key=lambda text: text["date"],
+        reverse=True,
+    )
+    if [text["chapter"] for text in chapters] != list(range(1, len(chapters) + 1)):
+        raise ValueError("Chapter numbers must start at 1 and be consecutive")
+
+    scripts = {
+        "01": ("Аутизм — не то, что вы думаете", None),
+        "02": (
+            "Реакция на подкаст с учёными",
+            PODCAST_SCRIPT_NOTE + " Цитаты из подкаста выделены цветом.",
+        ),
+        "03": (
+            "Детская шизофрения",
+            "Цитата Михаила Никитина из подкаста выделена цветом. В шортсе она звучит в сокращении.",
+        ),
+        "04": (METAPHOR_TITLE, None),
+    }
+    script_template = templates.get_template("episode-script.html")
+    for number, (title, notice) in scripts.items():
+        folder = VIDEO / number
+        source = (folder / "script.md").read_text(encoding="utf-8")
+        body = render_metaphor_script(source) if number == "04" else markdown.render(source)
+        html = script_template.render(title=title, notice=notice, body=body, assets="../../")
+        output(folder / "script.html").write_text(html, encoding="utf-8")
+
+    build_section(VIDEO)
+    demo_dir = ROOT / "demos"
+    build_section(demo_dir, build_demos(demo_dir))
+    for path in VIDEO.glob("*/_page.jinja"):
+        folder = path.parent
+        demos = []
+        if (folder / "demos" / "_demos.yml").exists():
+            demos = build_demos(folder / "demos", scripts[folder.name][0])
+        build_section(folder, demos)
+
+    for name in ("index.html", "articles.html", "series.html", "translations.html"):
+        target = ARTICLES / "index.html" if name == "articles.html" else ROOT / name
+        html = templates.get_template(name).render(
+            assets="../" if target.parent == ARTICLES else "",
+            articles=articles, chapters=chapters, chapter_count=chapter_count(len(chapters))
+        )
+        output(target).write_text(html, encoding="utf-8")
+    template = templates.get_template("text.html")
+    for text in texts:
+        html = template.render(text=text, chapters=chapters, assets="../")
+        output(ROOT / text["url"]).write_text(html, encoding="utf-8")
+    build_redirects()
+
+
+if __name__ == "__main__":
+    build()

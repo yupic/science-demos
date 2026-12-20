@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% set active = "video" %}
+{% block title %}Детская шизофрения{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="../../index.html">Главная</a><span>›</span><a href="../index.html">Видео</a><span>›</span>Детская шизофрения</div>
+<section class="list video-detail short">
+<div class="label">15 ноября 2025</div>
+<h1>Детская шизофрения</h1>
+<div class="episode-intro">
+  <span class="video-cover"><img src="cover.jpg" width="360" height="640" alt=""><span class="duration" title="Длительность">0:59</span></span>
+  <div class="actions platforms">
+    <a href="https://vkvideo.ru/@autism_science/clip-234189166_456239019" target="_blank" rel="noopener"><img src="../../icons/vkvideo.svg" width="20" height="20" alt="">VK Видео ↗</a>
+    <a href="https://rutube.ru/video/eb33b8681e15bb3c4760c45c7b8a093f/" target="_blank" rel="noopener"><img src="../../icons/rutube.svg" width="20" height="20" alt="">RuTube ↗</a>
+    <a href="https://dzen.ru/shorts/6925d766a0010a3d8d409478" target="_blank" rel="noopener"><img src="../../icons/dzen.svg" width="20" height="20" alt="">Дзен ↗</a>
+  </div>
+</div>
+<div class="episode-description">
+  <aside class="episode-note" aria-label="Примечание автора">
+    <p>Изначально этот шортс был создан на YouTube с помощью функции ремиксов. После изменения статуса исходного видео YouTube автоматически удалил шортс. Сейчас его можно посмотреть только на других площадках.</p>
+  </aside>
+  <p>В подкасте Глеба Соломина Михаил Никитин назвал странным диагноз «ранняя детская шизофрения». В <a href="../02/index.html">основном видео</a> я эту фразу не прокомментировал, поэтому решил записать короткое видео.</p>
+  <p>Сегодня нам легко рассуждать о том, как психиатры ставили диагнозы полвека назад. А что, если через несколько десятилетий психиатрам покажется таким же странным, что мы используем диагноз «аутизм» для совершенно разных людей?</p>
+</div>
+<div class="episode-links">
+{% include "podcast-source.html" %}
+  <section>
+    <h2>Основное видео</h2>
+    <div><a href="../02/index.html">Реакция на подкаст с учёными</a>
+    <p>Разбираю, с чем я согласен и с чем не согласен в рассуждениях Михаила Никитина и Владимира Алипова об аутизме.</p></div>
+  </section>
+  <section>
+    <h2>Сценарий</h2>
+    <a href="script.html">Читать сценарий видео</a>
+  </section>
+  <section>
+    <h2>Схема</h2>
+    <a href="https://miro.com/app/board/uXjVNNLsykk=/">Развитие диагностики в психиатрии · Miro ↗</a>
+  </section>
+</div>
+</section>
+{%- endblock %}

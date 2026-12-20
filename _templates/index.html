@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% set active = "index" %}
+{% block title %}Главная{% endblock %}
+{% block content -%}
+<p class="intro">О психиатрии через призму аутизма и других расстройств. Здесь много науки, немного философии и неожиданно много разговоров о самых обычных вещах. А ещё можно самостоятельно поэкспериментировать с <a href="demos/index.html">интерактивными демонстрациями</a>.</p>
+<div class="hero">
+<section>
+<div class="label">Цикл статей · {% if chapters %}{{ chapter_count }}{% else %}Готовится к публикации{% endif %}</div>
+<h1><a href="series.html">{{ series_title }}</a></h1>
+<p>{{ series_subtitle }}</p>
+{% if chapters %}
+<div class="actions"><a class="button" href="{{ chapters[0].url }}">Начать читать →</a><a href="series.html">Оглавление</a><a href="{{ chapters[-1].url }}">Глава {{ chapters[-1].chapter }} →</a></div>
+{% else %}
+<span class="series-link" aria-hidden="true">О цикле →</span>
+{% endif %}
+</section>
+<img class="hero-art" src="covers/front-page.webp" width="1152" height="768" alt="Два человеческих профиля переходят в пересекающиеся кривые распределения">
+</div>
+<div class="grid home-grid">
+<div class="home-sections">
+<section>
+<div class="bar"><h2><a href="articles/index.html">Статьи</a></h2>{% if articles %}<a href="articles/index.html">Все статьи →</a>{% endif %}</div>
+{% if articles %}{% with articles=articles[:2] %}{% include "rows.html" %}{% endwith %}
+{% else %}<p>Здесь будут все мои опубликованные статьи, в том числе публикации из Telegram</p>{% endif %}
+</section>
+<section>
+<div class="bar"><h2><a href="translations.html">Переводы</a></h2></div>
+<p>Здесь будут переводы интересных статей</p>
+</section>
+</div>
+<section><div class="bar"><h2><a href="video/index.html">Видео</a></h2><a href="video/index.html">Все видео →</a></div>
+<a class="row video-row" href="video/04/index.html">
+  <span class="video-cover"><img src="video/04/cover.jpg" width="1280" height="720" alt=""><span class="duration" title="Длительность">1:15:09</span></span>
+  <div><small>5 марта 2026</small><h3>{{ metaphor_title }}</h3></div></a>
+<a class="row video-row short" href="video/03/index.html">
+  <span class="video-cover"><img src="video/03/cover.jpg" width="360" height="640" alt=""><span class="duration" title="Длительность">0:59</span></span>
+  <div><small>15 ноября 2025</small><h3>Детская шизофрения</h3></div></a>
+<a class="row video-row" href="video/02/index.html">
+  <span class="video-cover"><img src="video/02/cover.jpg" width="1280" height="720" alt=""><span class="duration" title="Длительность">28:58</span></span>
+  <div><small>7 ноября 2025</small><h3>Реакция на подкаст с учёными</h3></div></a>
+<a class="row video-row" href="video/01/index.html">
+  <span class="video-cover"><img src="video/01/cover.jpg" width="1280" height="720" alt=""><span class="duration" title="Длительность">23:45</span></span>
+  <div><small>31 октября 2025</small><h3>Аутизм — не то, что вы думаете</h3></div></a>
+</section>
+<section class="standalone">
+<div class="bar"><h2><a href="demos/index.html">Демонстрации</a></h2></div>
+<div class="grid"><a class="row" href="demos/height.html"><div><h3>Полигенность: рост</h3></div></a>
+<a class="row" href="demos/giraffe.html"><div><h3>Эволюция шеи жирафа</h3></div></a>
+</div>
+<a href="demos/index.html">Все демонстрации →</a>
+</section>
+</div>
+{%- endblock %}

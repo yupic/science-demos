@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% set active = "series" %}
+{% block title %}{{ series_title }}{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="index.html">Главная</a> <span>›</span> Цикл статей</div>
+<section class="list series"><div class="label">Цикл статей</div><h1>{{ series_title }}</h1>
+<p class="series-subtitle">{{ series_subtitle }}</p>
+<figure class="epigraph">
+  <blockquote>«Мы даже не подозреваем, насколько всё неопределённо, пока не попытаемся дать этому точное определение…»</blockquote>
+  <figcaption><a href="https://www.hist-analytic.com/RussellLAfacts.pdf#page=5">Бертран Рассел, 1918</a></figcaption>
+</figure>
+<div class="bar"><h2>Оглавление</h2>{% if chapters %}<a href="https://t.me/autism_science">Новые главы в Telegram ↗</a>{% endif %}</div>
+{% for item in chapters %}
+<a class="row article-row" href="{{ item.url }}"><span class="number">{{ "%02d"|format(item.chapter) }}</span><div><h3>{{ item.title }}</h3></div></a>
+{% else %}
+<p class="notice">Цикл статей в работе. По мере готовности здесь будут появляться новые статьи.</p>
+{% endfor %}
+</section>
+{%- endblock %}

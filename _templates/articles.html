@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% set active = "articles" %}
+{% block title %}Статьи{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="{{ assets }}index.html">Главная</a> <span>›</span> Статьи</div>
+<section class="list"><h1>Статьи</h1>
+{% if articles %}{% include "rows.html" %}
+{% else %}<p>Здесь будут все мои опубликованные статьи, в том числе публикации из Telegram</p>{% endif %}
+{% if chapters %}<a class="row article-row" href="{{ assets }}series.html"><div><small>Цикл статей</small><h3>{{ series_title }}</h3></div></a>{% endif %}
+</section>
+{%- endblock %}

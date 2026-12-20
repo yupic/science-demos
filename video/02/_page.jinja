@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% set active = "video" %}
+{% block title %}Реакция на подкаст с учёными{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="../../index.html">Главная</a><span>›</span><a href="../index.html">Видео</a><span>›</span>Реакция на подкаст с учёными</div>
+<section class="list video-detail">
+<div class="label">7 ноября 2025</div>
+<h1>Реакция на подкаст с учёными</h1>
+<div class="episode-intro">
+  <span class="video-cover"><img src="cover.jpg" width="1280" height="720" alt=""><span class="duration" title="Длительность">28:58</span></span>
+  <div class="actions platforms">
+    <a href="https://www.youtube.com/watch?v=VTv5m7FwBMo" target="_blank" rel="noopener"><img src="../../icons/youtube.svg" width="20" height="20" alt="">YouTube ↗</a>
+    <a href="https://vkvideo.ru/video-234189166_456239018" target="_blank" rel="noopener"><img src="../../icons/vkvideo.svg" width="20" height="20" alt="">VK Видео ↗</a>
+    <a href="https://rutube.ru/video/55f309acbe500f96330518a7c802ae2f/" target="_blank" rel="noopener"><img src="../../icons/rutube.svg" width="20" height="20" alt="">RuTube ↗</a>
+    <a href="https://dzen.ru/video/watch/6925d56d812fde53ca3d19d0" target="_blank" rel="noopener"><img src="../../icons/dzen.svg" width="20" height="20" alt="">Дзен ↗</a>
+  </div>
+</div>
+<p class="episode-description">{% include "video/02/_summary.jinja" %}</p>
+<div class="episode-links">
+{% include "podcast-source.html" %}
+  <section>
+    <h2>Сценарий</h2>
+    <div><a href="script.html">Читать сценарий видео</a>
+    <p>{{ podcast_script_note }}</p></div>
+  </section>
+  <section>
+    <h2>Шортс</h2>
+    <div><a href="../03/index.html">Детская шизофрения</a>
+    <p>В этом коротком видео я возвращаюсь к фразе, которую не прокомментировал в основном выпуске.</p></div>
+  </section>
+  <section>
+    <h2>Статья</h2>
+    <div><a href="../../articles/paternal-age.html">2 из 255: реальный вклад возраста отцов в статистику аутизма</a>
+    <p>Как возраст отцов влияет на статистику аутизма? Спустя несколько месяцев после выхода видео я изучил научные исследования и оценил, какую часть роста числа диагнозов аутизма можно объяснить увеличением возраста отцов.</p></div>
+  </section>
+</div>
+<h2>Материалы к видео</h2>
+<ul class="resources">
+<li><a href="https://cdc.gov/autism/data-research/index.html">Распространённость аутизма в США · CDC</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8900942/">Факторы, связанные с вероятностью аутизма · Lord</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6097237/">Генетические корреляции · Brainstorm Consortium</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/30284394/">РАС и шизофрения · Zheng</a></li>
+<li><a href="https://treatable-id.org">База данных Treatable ID</a></li>
+<li><a href="https://nature.com/articles/s41467-019-11039-6">Возраст родителей · Taylor</a></li>
+<li><a href="https://medicalxpress.com/news/2015-07-prevalence-autism-due.html">Статистика диагнозов в США за 2000–2010 годы</a></li>
+<li><a href="https://doi.org/10.3389/fpsyt.2019.00526">Специальное образование в США за 2000–2014 годы</a></li></ul></section>
+{%- endblock %}

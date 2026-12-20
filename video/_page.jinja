@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+{% set active = "video" %}
+{% set details_label = "Описание и материалы →" %}
+{% block title %}Видео{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="../index.html">Главная</a><span>›</span>Видео</div>
+<div class="catalog"><h1>Видео</h1>
+<section class="episode">
+  <a class="episode-cover" href="04/index.html" aria-label="{{ metaphor_title }}">
+    <img src="04/cover.jpg" width="1280" height="720" alt="">
+    <span class="duration" title="Длительность">1:15:09</span>
+  </a>
+  <div>
+    <small>5 марта 2026</small>
+    <h2><a href="04/index.html">{{ metaphor_title }}</a></h2>
+  </div>
+  <div class="episode-summary">{% include "video/04/_summary.jinja" %}</div>
+  <a href="04/index.html">{{ details_label }}</a>
+  <div class="actions platforms">
+    <a href="https://www.youtube.com/watch?v=IlVt0gUD2G8" target="_blank" rel="noopener"><img src="../icons/youtube.svg" width="20" height="20" alt="">YouTube ↗</a>
+    <a href="https://vkvideo.ru/video-234189166_456239020" target="_blank" rel="noopener"><img src="../icons/vkvideo.svg" width="20" height="20" alt="">VK Видео ↗</a>
+    <a href="https://rutube.ru/video/42fb07722c928c8b9734ec65a53596b1/" target="_blank" rel="noopener"><img src="../icons/rutube.svg" width="20" height="20" alt="">RuTube ↗</a>
+    <a href="https://dzen.ru/video/watch/69a918722f929b6c5620d3a0" target="_blank" rel="noopener"><img src="../icons/dzen.svg" width="20" height="20" alt="">Дзен ↗</a>
+  </div>
+</section>
+<section class="episode short">
+  <a class="episode-cover" href="03/index.html" aria-label="Детская шизофрения">
+    <img src="03/cover.jpg" width="360" height="640" alt="">
+    <span class="duration" title="Длительность">0:59</span>
+  </a>
+  <div>
+    <small>15 ноября 2025</small>
+    <h2><a href="03/index.html">Детская шизофрения</a></h2>
+  </div>
+  <p>{% include "video/03/_summary.jinja" %}</p>
+  <a href="03/index.html">{{ details_label }}</a>
+  <div class="actions platforms">
+    <a href="https://vkvideo.ru/@autism_science/clip-234189166_456239019" target="_blank" rel="noopener"><img src="../icons/vkvideo.svg" width="20" height="20" alt="">VK Видео ↗</a>
+    <a href="https://rutube.ru/video/eb33b8681e15bb3c4760c45c7b8a093f/" target="_blank" rel="noopener"><img src="../icons/rutube.svg" width="20" height="20" alt="">RuTube ↗</a>
+    <a href="https://dzen.ru/shorts/6925d766a0010a3d8d409478" target="_blank" rel="noopener"><img src="../icons/dzen.svg" width="20" height="20" alt="">Дзен ↗</a>
+  </div>
+</section>
+<section class="episode">
+  <a class="episode-cover" href="02/index.html" aria-label="Реакция на подкаст с учёными">
+    <img src="02/cover.jpg" width="1280" height="720" alt="">
+    <span class="duration" title="Длительность">28:58</span>
+  </a>
+  <div>
+    <small>7 ноября 2025</small>
+    <h2><a href="02/index.html">Реакция на подкаст с учёными</a></h2>
+  </div>
+  <p>{% include "video/02/_summary.jinja" %}</p>
+  <a href="02/index.html">{{ details_label }}</a>
+  <div class="actions platforms">
+    <a href="https://www.youtube.com/watch?v=VTv5m7FwBMo" target="_blank" rel="noopener"><img src="../icons/youtube.svg" width="20" height="20" alt="">YouTube ↗</a>
+    <a href="https://vkvideo.ru/video-234189166_456239018" target="_blank" rel="noopener"><img src="../icons/vkvideo.svg" width="20" height="20" alt="">VK Видео ↗</a>
+    <a href="https://rutube.ru/video/55f309acbe500f96330518a7c802ae2f/" target="_blank" rel="noopener"><img src="../icons/rutube.svg" width="20" height="20" alt="">RuTube ↗</a>
+    <a href="https://dzen.ru/video/watch/6925d56d812fde53ca3d19d0" target="_blank" rel="noopener"><img src="../icons/dzen.svg" width="20" height="20" alt="">Дзен ↗</a>
+  </div>
+</section>
+<section class="episode">
+  <a class="episode-cover" href="01/index.html" aria-label="Аутизм — не то, что вы думаете">
+    <img src="01/cover.jpg" width="1280" height="720" alt="">
+    <span class="duration" title="Длительность">23:45</span>
+  </a>
+  <div>
+    <small>31 октября 2025</small>
+    <h2><a href="01/index.html">Аутизм — не то, что вы думаете</a></h2>
+  </div>
+  <p>{% include "video/01/_summary.jinja" %}</p>
+  <a href="01/index.html">{{ details_label }}</a>
+  <div class="actions platforms">
+    <a href="https://www.youtube.com/watch?v=U72aYpyCldI" target="_blank" rel="noopener"><img src="../icons/youtube.svg" width="20" height="20" alt="">YouTube ↗</a>
+    <a href="https://vkvideo.ru/video-234189166_456239017" target="_blank" rel="noopener"><img src="../icons/vkvideo.svg" width="20" height="20" alt="">VK Видео ↗</a>
+    <a href="https://rutube.ru/video/ac6b172be86621285ee614d7150ad8fd/" target="_blank" rel="noopener"><img src="../icons/rutube.svg" width="20" height="20" alt="">RuTube ↗</a>
+    <a href="https://dzen.ru/video/watch/6925d3718da45f06265cbe7f" target="_blank" rel="noopener"><img src="../icons/dzen.svg" width="20" height="20" alt="">Дзен ↗</a>
+  </div>
+</section>
+</div>
+{%- endblock %}

@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% set active = "demos" %}
+{% block title %}Демонстрации{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="../index.html">Главная</a><span>›</span>Демонстрации</div>
+<section class="list"><h1>Демонстрации</h1><p>Интерактивные демонстрации, которые пока не вошли в выпущенные видео.</p>
+{% for demo in demos %}<a class="row" href="{{ demo.page }}"><div><h3>{{ demo.title }}</h3><p class="demo-description">{{ demo.description }}</p></div></a>
+{% endfor %}</section>
+{%- endblock %}

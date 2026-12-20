@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% set active = "video" if episode else "demos" %}
+{% block title %}{{ demo.title }}{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="{{ assets }}index.html">Главная</a><span>›</span>
+  {% if episode %}<a href="../../index.html">Видео</a><span>›</span><a href="../index.html">{{ episode }}</a>
+  {% else %}<a href="index.html">Демонстрации</a>
+  {% endif %}<span>›</span>{{ demo.title }}</div>
+<div class="bar"><h2>{{ demo.title }}</h2><a href="{{ demo.source }}" target="_blank" rel="noopener">Открыть без меню ↗</a></div>
+<iframe data-demo{% if episode %} class="episode-demo"{% endif %} title="{{ demo.title }}" src="{{ demo.source }}"></iframe>
+{%- endblock %}

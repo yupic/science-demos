@@ -1,0 +1,54 @@
+- page: 01.html
+  source: demo-01-running-eq.html
+  title: Бег. Пульт
+- page: 02.html
+  source: demo-02-running-chart-1.html
+  title: Бег. Пульт + график + 1 человек
+- page: 03.html
+  source: demo-03-running-chart-2.html
+  title: Бег. Пульт + график + 2 и 4 человека
+- page: 04.html
+  source: demo-04-asd-eq.html
+  title: РАС. Пульт
+- page: 05.html
+  source: demo-05-asd-chart-1.html
+  title: РАС. Пульт + график + 1 человек
+- page: 06.html
+  source: demo-06-asd-chart-kids.html
+  title: РАС. Дети
+- page: 07.html
+  source: demo-07-asd-chart-empathy.html
+  title: РАС. Эмпатия
+- page: 08.html
+  source: demo-08-running-chart.html
+  title: Бег. Средняя длина ног
+- page: 09.html
+  source: demo-09-running-subgroups.html
+  title: Бег. Подгруппы
+- page: 10.html
+  source: demo-10-running-achondroplasia.html
+  title: Бег. Ахондроплазия
+- page: 11.html
+  source: demo-11-asd-syndromic.html
+  title: РАС. Пульт для синдромального аутизма
+- page: 12.html
+  source: demo-12-running-mutations.html
+  title: Бег. Рюкзак с камнями
+- page: 13.html
+  source: demo-13-asd-mutations.html
+  title: РАС. Мутации
+- page: 14.html
+  source: demo-14-running-diagnostics.html
+  title: Бег. Диагностика
+- page: 15.html
+  source: demo-15-asd-diagnostics.html
+  title: РАС. Диагностика
+- page: 16.html
+  source: demo-16-running-gender.html
+  title: Бег. Сравнение мужчин и женщин
+- page: 17.html
+  source: demo-17-asd-s-e.html
+  title: РАС. Пульт Систематизация-Эмпатия
+- page: 18.html
+  source: demo-18-running-nd.html
+  title: Бег. Нормальное распределение

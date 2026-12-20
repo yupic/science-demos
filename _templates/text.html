@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% set active = "series" if text.chapter is defined else "articles" %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block content -%}
+{% set chapter = text.get("chapter") %}
+<div class="crumb"><a href="{{ assets }}index.html">Главная</a><span>›</span>
+{% if chapter %}
+<a href="{{ assets }}series.html">{{ series_title }}</a> <span>›</span> Глава {{ chapter }}
+{% else %}
+<a href="index.html">Статьи</a><span>›</span>
+<span class="crumb-title" aria-current="page" title="{{ text.title }}">{{ text.title }}</span>
+{% endif %}
+</div>
+<article>
+<div class="label">{{ "Глава " ~ chapter if chapter else text.date_label }}{% if text.get("fragment") %} · Фрагмент{% endif %}</div>
+<h1>{{ text.title }}</h1>
+{{ text.body | safe }}
+{% set discussion = text.get("discussion") or {} %}
+{% if discussion.get("telegram") or discussion.get("vk") %}
+<section class="discussion" aria-labelledby="discussion-title">
+  <h2 id="discussion-title">Обсудить {{ "главу" if chapter else "статью" }}</h2>
+  <div class="actions platforms">
+    {% if discussion.get("telegram") %}
+    <a href="{{ discussion.telegram }}"><img src="{{ assets }}icons/telegram.svg" width="20" height="20" alt="">В Telegram ↗</a>
+    {% endif %}
+    {% if discussion.get("vk") %}
+    <a href="{{ discussion.vk }}"><img src="{{ assets }}icons/vk.svg" width="20" height="20" alt="">ВКонтакте ↗</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+<details class="license" id="license">
+  <summary>
+    <strong>© {{ text.author }}</strong>
+    <span>{{ text.license_label }}</span>
+  </summary>
+  <p>Вы можете копировать, переводить, перерабатывать и распространять этот текст в некоммерческих целях. Укажите авторство, дайте ссылки на оригинал и лицензию. Если вы перевели или изменили текст, отметьте это.</p>
+  <p>Для коммерческого использования нужно моё разрешение.</p>
+  <p><strong>Как указать авторство</strong></p>
+  <p>© {{ text.author }}. <a href="{{ text.original_url }}">«{{ text.title }}»</a>. Лицензия <a href="{{ text.license_url }}" rel="license">{{ text.license_label }}</a>.</p>
+</details>
+<div class="pager">
+{% if chapter %}
+  {% if chapter > 1 %}<a href="{{ assets }}{{ chapters[chapter-2].url }}">← Глава {{ chapter-1 }}</a>{% endif %}
+  <a href="{{ assets }}series.html">Оглавление</a>
+  {% if chapter < chapters|length %}
+  <a href="{{ assets }}{{ chapters[chapter].url }}">Глава {{ chapter+1 }} →</a>
+  {% else %}
+  <a href="https://t.me/autism_science">Следить за продолжением →</a>
+  {% endif %}
+{% else %}
+  <a href="index.html">← Все статьи</a>
+{% endif %}
+</div>
+</article>
+{%- endblock %}

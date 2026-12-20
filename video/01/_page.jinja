@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% set active = "video" %}
+{% block title %}Аутизм — не то, что вы думаете{% endblock %}
+{% block content -%}
+<div class="crumb"><a href="../../index.html">Главная</a><span>›</span><a href="../index.html">Видео</a><span>›</span>Аутизм — не то, что вы думаете</div>
+<section class="list video-detail">
+<div class="label">31 октября 2025</div>
+<h1>Аутизм — не то, что вы думаете</h1>
+<div class="episode-intro">
+  <span class="video-cover"><img src="cover.jpg" width="1280" height="720" alt=""><span class="duration" title="Длительность">23:45</span></span>
+  <div class="actions platforms">
+    <a href="https://www.youtube.com/watch?v=U72aYpyCldI" target="_blank" rel="noopener"><img src="../../icons/youtube.svg" width="20" height="20" alt="">YouTube ↗</a>
+    <a href="https://vkvideo.ru/video-234189166_456239017" target="_blank" rel="noopener"><img src="../../icons/vkvideo.svg" width="20" height="20" alt="">VK Видео ↗</a>
+    <a href="https://rutube.ru/video/ac6b172be86621285ee614d7150ad8fd/" target="_blank" rel="noopener"><img src="../../icons/rutube.svg" width="20" height="20" alt="">RuTube ↗</a>
+    <a href="https://dzen.ru/video/watch/6925d3718da45f06265cbe7f" target="_blank" rel="noopener"><img src="../../icons/dzen.svg" width="20" height="20" alt="">Дзен ↗</a>
+  </div>
+</div>
+<div class="episode-description">
+  <p>{% include "video/01/_summary.jinja" %}</p>
+  <aside class="episode-note" aria-label="Примечание автора">
+    <p>Это видео уже немного устарело. В <a href="../04/index.html">«Метафоре бега»</a> мне удалось гораздо лучше объяснить те же идеи. Зато в этом выпуске есть несколько важных деталей, которые в <a href="../04/index.html">«Метафору бега»</a> не вошли.</p>
+    <p>Если хотите посмотреть только одно видео, я бы посоветовал <a href="../04/index.html">«Метафору бега»</a>. Если хотите посмотреть оба, начните с неё, а потом вернитесь к этому выпуску.</p>
+  </aside>
+</div>
+<div class="episode-links">
+  <section>
+    <h2>Сценарий</h2>
+    <a href="script.html">Читать сценарий видео</a>
+  </section>
+</div>
+<h2>Материалы к видео</h2>
+<ul class="resources"><li><a href="https://doi.org/10.1038/s41586-025-09542-6">Полигенные профили и возраст постановки диагноза</a></li>
+<li><a href="https://doi.org/10.3390/jpm11010021">Исследование генома Темпл Грандин</a></li>
+<li><a href="https://www.youtube.com/watch?v=znBa3lap5jQ">Видео об эксперименте Гарри Харлоу</a></li></ul></section>
+{%- endblock %}

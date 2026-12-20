@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Аутизм: научный взгляд</title>
+  <link rel="stylesheet" href="{{ assets }}style.css">
+  {% include "favicon.html" %}
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ assets }}index.html"><i></i>Аутизм: научный взгляд</a>
+  <nav>
+    <a href="{{ assets }}series.html"{% if active == "series" %} class="active"{% endif %}>Цикл статей</a>
+    <a href="{{ assets }}articles/index.html"{% if active == "articles" %} class="active"{% endif %}>Статьи</a>
+    <a href="{{ assets }}translations.html"{% if active == "translations" %} class="active"{% endif %}>Переводы</a>
+    <a href="{{ assets }}video/index.html"{% if active == "video" %} class="active"{% endif %}>Видео</a>
+    <a href="{{ assets }}demos/index.html"{% if active == "demos" %} class="active"{% endif %}>Демонстрации</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+{% include "footer.html" %}
+</body>
+</html>
