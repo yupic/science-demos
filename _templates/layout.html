@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} · Аутизм: научный взгляд</title>
+  {% set preview_title = preview_title|default(self.title()) %}
+  {% include "preview.html" %}
   {% block metadata %}{% endblock -%}
   <link rel="stylesheet" href="{{ assets }}style.css">
   {% include "favicon.html" %}

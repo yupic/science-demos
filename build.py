@@ -33,6 +33,7 @@ templates = Environment(
     keep_trailing_newline=True,
 )
 templates.globals.update(
+    public_url=PUBLIC_URL,
     metaphor_title=METAPHOR_TITLE,
     podcast_script_note=PODCAST_SCRIPT_NOTE,
     assets="",
@@ -134,6 +135,7 @@ def build_demos(demo_dir, episode=None):
     manifest = demo_dir / "_demos.yml"
     demos = yaml.safe_load(manifest.read_text(encoding="utf-8"))
     wrapper = templates.get_template("demonstration.html")
+    preview = templates.get_template("preview.html")
     favicon = templates.get_template("favicon.html").render(assets=assets)
     seen = set()
     for demo in demos:
@@ -145,19 +147,36 @@ def build_demos(demo_dir, episode=None):
         target = demo_dir / page
         if source.parent != demo_dir or not source.is_file():
             raise ValueError(f"Missing demonstration: {source}")
+        image = None
+        if episode:
+            frame = demo_dir.parent / "images" / source.with_suffix(".png").name
+            image = (frame if frame.is_file() else demo_dir.parent / "cover.jpg").relative_to(ROOT).as_posix()
+        metadata = dict(
+            preview_title=demo["title"],
+            description=demo.get("description") or f"Интерактивная демонстрация к видео «{episode}».",
+            preview_image=image,
+        )
+        tags = preview.render(page_path=source.relative_to(ROOT).as_posix(), **metadata)
         standalone = source.read_text(encoding="utf-8")
+        standalone = standalone.replace("</title>", "</title>\n  " + tags, 1)
         standalone = standalone.replace("</head>", favicon + "\n</head>", 1)
         output(source).write_text(standalone, encoding="utf-8")
-        html = wrapper.render(assets=assets, episode=episode, demo=demo)
+        html = wrapper.render(
+            assets=assets, episode=episode, demo=demo,
+            page_path=target.relative_to(ROOT).as_posix(), **metadata
+        )
         output(target).write_text(html, encoding="utf-8")
     return demos
 
 
-def build_section(folder, demos=()):
+def build_section(folder, demos=(), **metadata):
     assets = "../" * len(folder.relative_to(ROOT).parts)
     template = (folder / "_page.jinja").relative_to(ROOT).as_posix()
-    html = templates.get_template(template).render(assets=assets, demos=demos)
-    output(folder / "index.html").write_text(html, encoding="utf-8")
+    target = folder / "index.html"
+    html = templates.get_template(template).render(
+        assets=assets, demos=demos, page_path=target.relative_to(ROOT).as_posix(), **metadata
+    )
+    output(target).write_text(html, encoding="utf-8")
 
 
 def build_redirects():
@@ -175,7 +194,14 @@ def build_redirects():
         dest = output(ROOT / name)
         if not (dest.parent / target).is_file():
             raise ValueError(f"Missing redirect target: {target}")
-        html = template.render(target=target, assets="../" * len(Path(name).parent.parts))
+        # Link preview crawlers may never execute the JavaScript redirect.
+        head = (dest.parent / target).read_text(encoding="utf-8").split("</head>", 1)[0]
+        tags = re.findall(r'<meta property="og:[^>]+>', head)
+        if not tags:
+            raise ValueError(f"Missing preview for redirect target: {target}")
+        html = template.render(
+            target=target, assets="../" * len(Path(name).parent.parts), preview="\n  ".join(tags)
+        )
         dest.write_text(html, encoding="utf-8")
 
 
@@ -266,12 +292,19 @@ def build():
         "04": (METAPHOR_TITLE, None),
     }
     script_template = templates.get_template("episode-script.html")
+    previews = {}
     for number, (title, notice) in scripts.items():
         folder = VIDEO / number
+        summary = templates.get_template(f"video/{number}/_summary.jinja").render()
+        previews[number] = dict(
+            description=templates.filters["striptags"](summary),
+            preview_image=f"video/{number}/cover.jpg",
+        )
         source = (folder / "script.md").read_text(encoding="utf-8")
         body = render_metaphor_script(source) if number == "04" else markdown.render(source)
         html = script_template.render(
-            title=title, notice=notice, body=body, assets="../../", short=number == "03"
+            title=title, notice=notice, body=body, assets="../../", short=number == "03",
+            page_path=f"video/{number}/script.html", **previews[number]
         )
         output(folder / "script.html").write_text(html, encoding="utf-8")
 
@@ -283,18 +316,19 @@ def build():
         demos = []
         if (folder / "demos" / "_demos.yml").exists():
             demos = build_demos(folder / "demos", scripts[folder.name][0])
-        build_section(folder, demos)
+        build_section(folder, demos, **previews.get(folder.name, {}))
 
     for name in ("index.html", "articles.html", "series.html", "translations.html"):
         target = ARTICLES / "index.html" if name == "articles.html" else ROOT / name
         html = templates.get_template(name).render(
+            page_path=target.relative_to(ROOT).as_posix(),
             assets="../" if target.parent == ARTICLES else "",
             articles=articles, chapters=chapters, chapter_count=chapter_count(len(chapters))
         )
         output(target).write_text(html, encoding="utf-8")
     template = templates.get_template("text.html")
     for text in texts:
-        html = template.render(text=text, chapters=chapters, assets="../")
+        html = template.render(text=text, chapters=chapters, assets="../", page_path=text["url"])
         output(ROOT / text["url"]).write_text(html, encoding="utf-8")
     build_redirects()
     version_assets()

@@ -1,0 +1,14 @@
+<meta property="og:type" content="{{ preview_type|default('website') }}">
+  <meta property="og:site_name" content="Аутизм: научный взгляд">
+  <meta property="og:title" content="{{ preview_title }}">
+  <meta property="og:url" content="{{ preview_url|default(public_url ~ page_path) }}">
+  {% if description|default('') %}
+  <meta name="description" content="{{ description }}">
+  <meta property="og:description" content="{{ description }}">
+  {% endif %}
+  {% if preview_image|default(None) %}
+  <meta property="og:image" content="{{ public_url }}{{ preview_image }}">
+  <meta property="og:image:alt" content="{{ preview_title }}">
+  {% else %}
+  {% include "preview-image.html" %}
+  {% endif %}

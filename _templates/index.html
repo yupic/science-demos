@@ -2,14 +2,8 @@
 {% set active = "index" %}
 {% block title %}Главная{% endblock %}
 {% set description = "О психиатрии через призму аутизма и других расстройств. Статьи, видео и интерактивные демонстрации, с которыми можно экспериментировать." %}
-{% block metadata -%}
-  <meta name="description" content="{{ description }}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Аутизм: научный взгляд">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:url" content="https://yupic.github.io/science-demos/">
-  {% include "preview-image.html" %}
-  {% endblock %}
+{% set preview_title = "Аутизм: научный взгляд" %}
+{% set preview_url = public_url %}
 {% block content -%}
 <p class="intro">О психиатрии через призму аутизма и других расстройств. Здесь много науки, немного философии и неожиданно много разговоров о самых обычных вещах. А ещё можно самостоятельно поэкспериментировать с <a href="demos/index.html">интерактивными демонстрациями</a>.</p>
 <div class="hero">
