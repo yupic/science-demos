@@ -219,7 +219,9 @@ def build():
         folder = VIDEO / number
         source = (folder / "script.md").read_text(encoding="utf-8")
         body = render_metaphor_script(source) if number == "04" else markdown.render(source)
-        html = script_template.render(title=title, notice=notice, body=body, assets="../../")
+        html = script_template.render(
+            title=title, notice=notice, body=body, assets="../../", short=number == "03"
+        )
         output(folder / "script.html").write_text(html, encoding="utf-8")
 
     build_section(VIDEO)

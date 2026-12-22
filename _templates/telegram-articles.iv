@@ -1,0 +1,14 @@
+~version: "2.1"
+
+?path: ^/science-demos/articles/[^/]+\.html$
+title: //article/h1
+author: //meta[@name="author"]/@content
+site_name: //meta[@property="og:site_name"]/@content
+description: //meta[@property="og:description"]/@content
+image_url: //meta[@property="og:image"]/@content
+channel: "@autism_science"
+@datetime(0, "en-US", "yyyy-MM-dd"): //meta[@property="article:published_time"]/@content
+published_date: $@
+@remove: //article/h1 | //article/div[@class="label" or @class="pager"]
+@remove: //article/section[@class="discussion"]//img
+body: //main/article

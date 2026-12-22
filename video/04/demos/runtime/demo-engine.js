@@ -852,7 +852,8 @@
             timeline: options.timeline || []
         });
 
-        if (window.frameElement?.classList.contains("episode-demo")) fitFrame(container);
+        // Local file previews can have a null frameElement even inside an iframe.
+        if (window.self !== window.top) fitFrame(container);
 
         document.addEventListener("keydown", (event) => {
             if (event.code === "Space") {
