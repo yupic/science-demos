@@ -1,8 +1,10 @@
 """Build the GitHub Pages artifact in _site/ with python build.py."""
 
+import hashlib
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import unquote, urljoin
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -18,6 +20,12 @@ PODCAST_SCRIPT_NOTE = (
     "не на 100%, но все идеи сохраняются."
 )
 SITE = ROOT / "_site"
+PUBLIC_URL = "https://yupic.github.io/science-demos/"
+IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".ico", ".avif"}
+HTML_ASSET = re.compile(
+    r"""(\s(?:src|href|poster|content)\s*=\s*(["']))([^"']+)(\2)""", re.I
+)
+CSS_ASSET = re.compile(r"""(url\(\s*(["']?))([^"')\s]+)(\2\s*\))""", re.I)
 templates = Environment(
     loader=FileSystemLoader([ROOT / "_templates", ROOT]),
     autoescape=True,
@@ -171,6 +179,49 @@ def build_redirects():
         dest.write_text(html, encoding="utf-8")
 
 
+def version_assets():
+    """Version references in the published files, keeping source URLs intact."""
+    versions = {}
+
+    def remember(path):
+        key = path.relative_to(SITE).as_posix()
+        versions[key] = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+    def rewrite(path, pattern, separator):
+        base = PUBLIC_URL + path.relative_to(SITE).as_posix()
+
+        def replace(match):
+            prefix, _, url, suffix = match.groups()
+            target, marker, fragment = url.partition("#")
+            filename, _, query = target.partition("?")
+            if not filename:
+                return match[0]
+            absolute = urljoin(base, filename)
+            if not absolute.startswith(PUBLIC_URL):
+                return match[0]
+            key = unquote(absolute.removeprefix(PUBLIC_URL))
+            if key not in versions:
+                return match[0]
+            params = [p for p in query.split(separator) if p and not p.startswith("v=")]
+            params.append(f"v={versions[key]}")
+            return f"{prefix}{filename}?{separator.join(params)}{marker}{fragment}{suffix}"
+
+        original = path.read_text(encoding="utf-8")
+        updated = pattern.sub(replace, original)
+        if updated != original:
+            path.write_text(updated, encoding="utf-8")
+
+    # A changed background image must also change the stylesheet's version.
+    for path in SITE.rglob("*"):
+        if path.suffix.lower() in IMAGE_TYPES | {".js"}:
+            remember(path)
+    for path in SITE.rglob("*.css"):
+        rewrite(path, CSS_ASSET, "&")
+        remember(path)
+    for path in SITE.rglob("*.html"):
+        rewrite(path, HTML_ASSET, "&amp;")
+
+
 def build():
     if SITE.resolve() != SITE:
         raise ValueError("Expected a local _site directory")
@@ -186,7 +237,7 @@ def build():
                 shutil.copyfile(path, output(path))
 
     for image in (ARTICLES / "images").glob("*"):
-        if image.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".svg"}:
+        if image.suffix.lower() in IMAGE_TYPES:
             shutil.copyfile(image, output(image))
 
     texts = [load_text(path) for path in ARTICLES.glob("*.md")]
@@ -246,6 +297,7 @@ def build():
         html = template.render(text=text, chapters=chapters, assets="../")
         output(ROOT / text["url"]).write_text(html, encoding="utf-8")
     build_redirects()
+    version_assets()
 
 
 if __name__ == "__main__":
