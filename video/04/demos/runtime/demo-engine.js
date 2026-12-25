@@ -829,12 +829,18 @@
 
     function fitFrame(panel) {
         document.body.classList.add("fit-frame");
+        let lastRatio;
         const fit = () => {
             // Keep the original 30px margin on each side inside the scaled scene.
-            const scale = Math.min(
-                window.innerWidth / (panel.offsetWidth + 60),
-                window.innerHeight / (panel.offsetHeight + 60)
-            );
+            const width = panel.offsetWidth + 60;
+            const height = panel.offsetHeight + 60;
+            const ratio = width / height;
+            if (ratio !== lastRatio) {
+                // postMessage also works in local previews where frameElement can be null.
+                window.parent.postMessage({ type: "demo-ratio", ratio }, "*");
+                lastRatio = ratio;
+            }
+            const scale = Math.min(window.innerWidth / width, window.innerHeight / height);
             panel.style.transform = `scale(${scale})`;
         };
         const observer = new ResizeObserver(fit);
@@ -852,7 +858,6 @@
             timeline: options.timeline || []
         });
 
-        // Local file previews can have a null frameElement even inside an iframe.
         if (window.self !== window.top) fitFrame(container);
 
         document.addEventListener("keydown", (event) => {

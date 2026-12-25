@@ -7,5 +7,14 @@
   {% else %}<a href="index.html">Демонстрации</a>
   {% endif %}<span>›</span>{{ demo.title }}</div>
 <div class="bar"><h2>{{ demo.title }}</h2><a href="{{ demo.source }}" target="_blank" rel="noopener">Открыть без меню ↗</a></div>
+{% if episode %}
+<script>
+  window.addEventListener("message", ({ source, data }) => {
+    if (data?.type !== "demo-ratio" || !Number.isFinite(data.ratio) || data.ratio <= 0) return;
+    const frame = document.querySelector("iframe.episode-demo");
+    if (frame && source === frame.contentWindow) frame.style.aspectRatio = data.ratio;
+  });
+</script>
+{% endif %}
 <iframe data-demo{% if episode %} class="episode-demo"{% endif %} title="{{ demo.title }}" src="{{ demo.source }}"></iframe>
 {%- endblock %}
