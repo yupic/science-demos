@@ -107,6 +107,13 @@ def load_text(path):
     if "chapter" not in fields:
         fields["date"] = str(fields["date"])
         fields.setdefault("date_label", fields["date"])
+    # MarkdownIt treats <details> as raw HTML. Parse inline markup in its summary.
+    body = re.sub(
+        r"^<summary>(.+?)</summary>$",
+        lambda match: f"<summary>{markdown.renderInline(match[1])}</summary>",
+        body,
+        flags=re.MULTILINE,
+    )
     return {**fields, "body": markdown.render(body)}
 
 
@@ -304,7 +311,7 @@ def build():
     )
     articles = sorted(
         (text for text in texts if "chapter" not in text),
-        key=lambda text: text["date"],
+        key=lambda text: (text["date"], text.get("day_order", 0)),
         reverse=True,
     )
     if [text["chapter"] for text in chapters] != list(range(1, len(chapters) + 1)):

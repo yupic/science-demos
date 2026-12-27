@@ -26,6 +26,9 @@
   {% include "license-badge.html" %}
 </div>
 <h1>{{ text.title }}</h1>
+{% if text.get("reading_time") %}
+<p class="reading-time">Время чтения — {{ text.reading_time }}</p>
+{% endif %}
 {{ text.body | safe }}
 {% set discussion = text.get("discussion") or {} %}
 {% if discussion.get("telegram") or discussion.get("vk") %}

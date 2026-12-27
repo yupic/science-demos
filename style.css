@@ -86,8 +86,10 @@ footer nav img, .platforms img { object-fit:contain; border-radius:24% }
 }
 .video-row .duration { right:4px; bottom:4px; font-size:14px }
 .video-detail .episode-description { margin:20px 0 28px; font-size:18px }
-.episode-note { border-left:3px solid #adc6bf; padding-left:16px; color:var(--muted); font-size:16px }
-.episode-note p { margin:0 }
+.episode-note, .article-note { border-left:3px solid #adc6bf; padding-left:16px; color:var(--muted); font-size:16px }
+.episode-note p, .article-note p { margin:0 }
+article .article-note, article span[id] { scroll-margin-top:24px }
+article sup a[href="#terms-note"] { padding:0 2px; font-weight:bold; text-decoration:none }
 .episode-note p + p { margin-top:10px }
 .episode-note a { text-decoration:underline; text-decoration-color:#adc6bf }
 .episode-note a:hover { text-decoration-color:currentColor }
@@ -218,6 +220,7 @@ h1,h2,h3 { overflow-wrap:anywhere }
 }
 article { max-width:710px; margin:auto; font:19px/1.66 Georgia }
 article h1 { font-size:clamp(32px,4vw,36px) }
+article .reading-time { margin:-8px 0 24px; color:var(--muted); font:16px/1.5 "Segoe UI",sans-serif; text-wrap:pretty }
 article a { text-decoration:underline }
 .translation h1 { text-wrap:balance }
 .translation .text-intro { color:var(--muted); font:16px/1.5 "Segoe UI",sans-serif; margin-bottom:22px; text-wrap:pretty }
@@ -239,6 +242,8 @@ article a { text-decoration:underline }
 article .label, details, .pager { font-family:"Segoe UI",sans-serif }
 details { border-left:3px solid var(--accent); background:#e4efea; padding:16px 22px; font-size:17px }
 summary { cursor:pointer; font-weight:600 }
+article .stories { margin:1.3em 0; font:inherit }
+article .stories summary { font:600 17px/1.5 "Segoe UI",sans-serif }
 .timecodes { margin:0 0 24px; padding:0 16px; border-radius:0 8px 8px 0 }
 .timecodes summary { padding:13px 0 }
 .timecodes summary img { vertical-align:middle; margin:0 8px 3px 4px }
