@@ -1,9 +1,10 @@
 {% extends "layout.html" %}
 {% set active = "translations" %}
-{% set description = "Здесь будут переводы интересных статей." %}
+{% set description = "Переводы научных статей о психике, психиатрии и работе мозга." %}
 {% block title %}Переводы{% endblock %}
 {% block content -%}
 <div class="crumb"><a href="index.html">Главная</a> <span>›</span> Переводы</div>
 <section class="list"><h1>Переводы</h1>
-<p>Здесь будут переводы интересных статей</p></section>
+{% include "translation-rows.html" %}
+</section>
 {%- endblock %}

@@ -219,6 +219,18 @@ h1,h2,h3 { overflow-wrap:anywhere }
 article { max-width:710px; margin:auto; font:19px/1.66 Georgia }
 article h1 { font-size:clamp(32px,4vw,36px) }
 article a { text-decoration:underline }
+.translation h1 { text-wrap:balance }
+.translation .text-intro { color:var(--muted); font:16px/1.5 "Segoe UI",sans-serif; margin-bottom:22px; text-wrap:pretty }
+.translation .text-intro p { margin:10px 0 }
+.translation .text-intro p:first-child { font-size:18px; color:var(--ink) }
+.translation ol { padding-left:1.75em; font:17px/1.5 "Segoe UI",sans-serif; overflow-wrap:anywhere }
+.translation ol li { margin-bottom:.75em }
+.translation [id] { scroll-margin-top:24px }
+.translation li:has(> a:target) { background:#e4efea; outline:4px solid #e4efea }
+.translation table { width:100%; border-collapse:collapse; text-align:left; font:17px/1.5 "Segoe UI",sans-serif }
+.translation th, .translation td { padding:10px 14px; border-bottom:1px solid var(--rule) }
+.translation th { background:#e4efea; font-weight:600 }
+.list .article-row p { margin:8px 0 0; color:var(--muted) }
 .discussion { margin-top:32px; padding-top:22px; border-top:1px solid var(--rule) }
 .discussion h2 { font-size:26px; margin-bottom:14px }
 .discussion .platforms { font-family:"Segoe UI",sans-serif; margin:0 }

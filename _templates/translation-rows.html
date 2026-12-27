@@ -1,0 +1,11 @@
+{% for item in translations %}
+<a class="row article-row" href="{{ assets }}{{ item.url }}">
+  <div>
+    <small>{{ item.author }} · {% if item.get("journal") %}{{ item.journal }}, {% endif %}{{ item.get("issue_year", item.original_date[:4]) }}</small>
+    <h3>{{ item.title }}</h3>
+    {% if active == "translations" and item.get("description") %}<p>{{ item.description }}</p>{% endif %}
+  </div>
+</a>
+{% else %}
+<p>Здесь будут переводы интересных статей</p>
+{% endfor %}

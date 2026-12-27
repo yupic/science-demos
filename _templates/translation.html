@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% set active = "translations" %}
+{% set preview_type = "article" %}
+{% set description = text.get("description") %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block metadata -%}
+  <meta name="author" content="{{ text.author }}">
+  {% if text.get("original_lang") %}
+  <link rel="alternate" hreflang="{{ text.original_lang }}" href="{{ text.original_url }}">
+  {% endif %}
+{% endblock %}
+{% block content -%}
+<div class="crumb">
+  <a href="{{ assets }}index.html">Главная</a><span>›</span>
+  <a href="{{ assets }}translations.html">Переводы</a><span>›</span>
+  <span class="crumb-title" aria-current="page" title="{{ text.title }}">{{ text.title }}</span>
+</div>
+<article class="translation">
+  <div class="label">Перевод{% if text.get("original_lang") == "en" %} с английского{% endif %}</div>
+  <h1>{{ text.title }}</h1>
+  {{ text.body | safe }}
+  <div class="pager"><a href="{{ assets }}translations.html">← Все переводы</a></div>
+</article>
+{%- endblock %}

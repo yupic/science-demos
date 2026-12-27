@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 VIDEO = ROOT / "video"
 METAPHOR_TITLE = "Объяснение, которое перевернёт ваше понимание аутизма"
 ARTICLES = ROOT / "articles"
+TRANSLATIONS = ROOT / "translations"
 PODCAST_SCRIPT_NOTE = (
     "В записи я местами отступаю от сценария, поэтому текст и речь совпадают "
     "не на 100%, но все идеи сохраняются."
@@ -82,12 +83,17 @@ def chapter_count(count):
     return f"{count} {word}"
 
 
-def read_author_text(path):
+def read_markdown(path):
     start, metadata, body = path.read_text(encoding="utf-8").split("---\n", 2)
     if start:
         raise ValueError(f"Expected YAML front matter in {path}")
     fields = yaml.safe_load(metadata)
     fields["url"] = path.relative_to(ROOT).with_suffix(".html").as_posix()
+    return fields, body
+
+
+def read_author_text(path):
+    fields, body = read_markdown(path)
     fields.setdefault("author", "Юрий Пищальников")
     if fields.get("license", "CC-BY-NC-4.0") != "CC-BY-NC-4.0":
         raise ValueError(f"Unsupported license for the text template: {path}")
@@ -104,23 +110,44 @@ def load_text(path):
     return {**fields, "body": markdown.render(body)}
 
 
-def render_metaphor_script(source):
+def load_translations():
+    translations = []
+    for path in sorted(TRANSLATIONS.glob("*.md")):
+        fields, body = read_markdown(path)
+        if fields.get("fragment"):
+            continue
+        for key in ("title", "author", "original_url", "original_date", "license", "license_url"):
+            if not fields.get(key):
+                raise ValueError(f"Missing {key} in {path}")
+        fields["original_date"] = str(fields["original_date"])
+        translations.append({**fields, "body": render_with_toc(body)})
+    return sorted(translations, key=lambda item: item["original_date"], reverse=True)
+
+
+def render_with_toc(source):
     tokens = markdown.parse(source)
     toc = []
+    first_heading = len(tokens)
     for i, token in enumerate(tokens):
         if token.type != "heading_open":
             continue
+        if not toc:
+            first_heading = i
         depth = int(token.tag[1:]) - 2
         title = tokens[i + 1].content
         # Match the published Jekyll IDs, including two spaces around a removed dash.
         anchor = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
         token.attrSet("id", anchor)
         toc.append("    " * depth + f"- [{title}](#{anchor})")
+    intro = markdown.renderer.render(tokens[:first_heading], markdown.options, {})
+    if not toc:
+        return intro
     return (
-        '<details class="script-toc" id="оглавление"><summary>Оглавление</summary>'
+        (f'<div class="text-intro">{intro}</div>\n' if intro else "")
+        + '<details class="script-toc" id="оглавление"><summary>Оглавление</summary>'
         + markdown.render("\n".join(toc))
         + "</details>\n"
-        + markdown.renderer.render(tokens, markdown.options, {})
+        + markdown.renderer.render(tokens[first_heading:], markdown.options, {})
     )
 
 
@@ -264,12 +291,14 @@ def build():
             if path.is_file():
                 shutil.copyfile(path, output(path))
 
-    for image in (ARTICLES / "images").glob("*"):
-        if image.suffix.lower() in IMAGE_TYPES:
-            shutil.copyfile(image, output(image))
+    for folder in (ARTICLES, TRANSLATIONS):
+        for image in (folder / "images").glob("*"):
+            if image.suffix.lower() in IMAGE_TYPES:
+                shutil.copyfile(image, output(image))
 
     texts = [load_text(path) for path in ARTICLES.glob("*.md")]
     texts = [text for text in texts if not text.get("fragment")]
+    translations = load_translations()
     chapters = sorted(
         (text for text in texts if "chapter" in text), key=lambda text: text["chapter"]
     )
@@ -304,7 +333,7 @@ def build():
         )
         text, source = read_author_text(folder / "script.md")
         text["title"] = title
-        body = render_metaphor_script(source) if number == "04" else markdown.render(source)
+        body = render_with_toc(source) if number == "04" else markdown.render(source)
         html = script_template.render(
             text=text, notice=notice, body=body, assets="../../", short=number == "03",
             page_path=text["url"], **previews[number]
@@ -326,12 +355,17 @@ def build():
         html = templates.get_template(name).render(
             page_path=target.relative_to(ROOT).as_posix(),
             assets="../" if target.parent == ARTICLES else "",
-            articles=articles, chapters=chapters, chapter_count=chapter_count(len(chapters))
+            articles=articles, translations=translations, chapters=chapters,
+            chapter_count=chapter_count(len(chapters))
         )
         output(target).write_text(html, encoding="utf-8")
     template = templates.get_template("text.html")
     for text in texts:
         html = template.render(text=text, chapters=chapters, assets="../", page_path=text["url"])
+        output(ROOT / text["url"]).write_text(html, encoding="utf-8")
+    template = templates.get_template("translation.html")
+    for text in translations:
+        html = template.render(text=text, assets="../", page_path=text["url"])
         output(ROOT / text["url"]).write_text(html, encoding="utf-8")
     build_redirects()
     version_assets()

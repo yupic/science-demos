@@ -27,8 +27,8 @@
 {% else %}<p>Здесь будут все мои опубликованные статьи, в том числе публикации из Telegram</p>{% endif %}
 </section>
 <section>
-<div class="bar"><h2><a href="translations.html">Переводы</a></h2></div>
-<p>Здесь будут переводы интересных статей</p>
+<div class="bar"><h2><a href="translations.html">Переводы</a></h2>{% if translations %}<a href="translations.html">Все переводы →</a>{% endif %}</div>
+{% with translations=translations[:2] %}{% include "translation-rows.html" %}{% endwith %}
 </section>
 </div>
 <section><div class="bar"><h2><a href="video/index.html">Видео</a></h2><a href="video/index.html">Все видео →</a></div>
