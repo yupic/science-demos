@@ -1,3 +1,10 @@
+---
+author: Юрий Пищальников
+license: CC-BY-NC-4.0
+license_url: https://creativecommons.org/licenses/by-nc/4.0/deed.ru
+original_url: https://yupic.github.io/science-demos/video/02/script.html
+---
+
 Экстренный выпуск. Я посмотрел [вот этот подкаст][podcast] Глеба Соломина с Михаилом Никитиным и Владимиром Алиповым, где одной из обсуждаемых тем был аутизм, и у меня немного подгорело, поэтому записываю эту реакцию на подкаст.
 
 [![Обложка подкаста Глеба Соломина с Михаилом Никитиным и Владимиром Алиповым](images/podcast-cover.jpg)][podcast]

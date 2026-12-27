@@ -82,24 +82,26 @@ def chapter_count(count):
     return f"{count} {word}"
 
 
-def load_text(path):
+def read_author_text(path):
     start, metadata, body = path.read_text(encoding="utf-8").split("---\n", 2)
     if start:
         raise ValueError(f"Expected YAML front matter in {path}")
     fields = yaml.safe_load(metadata)
+    fields["url"] = path.relative_to(ROOT).with_suffix(".html").as_posix()
     fields.setdefault("author", "Юрий Пищальников")
     if fields.get("license", "CC-BY-NC-4.0") != "CC-BY-NC-4.0":
-        raise ValueError(f"Unsupported license for the article template: {path}")
+        raise ValueError(f"Unsupported license for the text template: {path}")
     fields.setdefault("license_url", "https://creativecommons.org/licenses/by-nc/4.0/deed.ru")
     fields["license_label"] = "CC BY-NC 4.0"
+    return fields, body
+
+
+def load_text(path):
+    fields, body = read_author_text(path)
     if "chapter" not in fields:
         fields["date"] = str(fields["date"])
         fields.setdefault("date_label", fields["date"])
-    return {
-        **fields,
-        "url": path.relative_to(ROOT).with_suffix(".html").as_posix(),
-        "body": markdown.render(body),
-    }
+    return {**fields, "body": markdown.render(body)}
 
 
 def render_metaphor_script(source):
@@ -254,7 +256,7 @@ def build():
     if SITE.exists():
         shutil.rmtree(SITE)
     for pattern in (
-        "style.css", "icons/*", "covers/*.webp", "covers/*.jpg", "video/*/cover.jpg",
+        "style.css", "license.js", "icons/*", "covers/*.webp", "covers/*.jpg", "video/*/cover.jpg",
         "video/*/images/*", "video/*/demos/runtime/*.css", "video/*/demos/runtime/*.js",
         "demos/*.css", "demos/*.js",
     ):
@@ -300,11 +302,12 @@ def build():
             description=templates.filters["striptags"](summary),
             preview_image=f"video/{number}/cover.jpg",
         )
-        source = (folder / "script.md").read_text(encoding="utf-8")
+        text, source = read_author_text(folder / "script.md")
+        text["title"] = title
         body = render_metaphor_script(source) if number == "04" else markdown.render(source)
         html = script_template.render(
-            title=title, notice=notice, body=body, assets="../../", short=number == "03",
-            page_path=f"video/{number}/script.html", **previews[number]
+            text=text, notice=notice, body=body, assets="../../", short=number == "03",
+            page_path=text["url"], **previews[number]
         )
         output(folder / "script.html").write_text(html, encoding="utf-8")
 

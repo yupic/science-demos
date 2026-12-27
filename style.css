@@ -156,18 +156,30 @@ footer nav img, .platforms img { object-fit:contain; border-radius:24% }
 .episode-links p { margin:6px 0 0; color:var(--muted) }
 .script-intro {
  display:grid; grid-template-columns:38% 1fr; column-gap:24px; align-content:center;
- margin-bottom:22px; color:inherit; text-decoration:none
+ position:relative; margin-bottom:22px
 }
 .script-intro img { grid-area:1 / 1 / 4; width:100%; border-radius:8px }
 .script-intro .label { align-self:end; font-size:17px; letter-spacing:.08em }
+.label:has(> .license-badge) { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px }
+.label .license-badge {
+ position:relative; z-index:1; white-space:nowrap; padding:4px 9px; border-radius:6px;
+ text-transform:none; letter-spacing:normal;
+ background:#e4efea; font:600 14px/1.4 "Segoe UI",sans-serif; text-decoration:none
+}
+.license-badge:hover, .license-badge:focus-visible { background:#cfe6dd }
 .script-intro h1 { margin:6px 0 12px; text-wrap:balance }
-.script-link { color:var(--accent); font:600 16px/1.4 "Segoe UI",sans-serif; text-wrap:balance }
-.script-intro:hover { text-decoration:none }
-.script-intro:hover .script-link, .script-intro:focus-visible .script-link { text-decoration:underline }
+.script-intro .script-link { font:600 16px/1.4 "Segoe UI",sans-serif; text-wrap:balance; text-decoration:none }
+.script-link::after { content:""; position:absolute; inset:0 }
+.script-intro .script-link:hover, .script-intro .script-link:focus-visible { text-decoration:underline }
 @media (max-width:670px) {
  .script-intro { grid-template-columns:1fr }
  .script-intro img { grid-area:auto; max-width:400px }
  .script-link { margin-top:12px }
+}
+@media (max-width:375px) {
+ .label:has(> .license-badge) { column-gap:8px }
+ .script-intro .label { font-size:15px; letter-spacing:.04em }
+ .label .license-badge { padding-inline:6px }
 }
 .episode-script .notice { border-left:3px solid var(--accent); padding-left:16px; font:italic 17px/1.55 "Segoe UI",sans-serif }
 .episode-script blockquote { margin:24px 0; padding:16px 22px; background:#edf2ef; border-left:3px solid var(--accent) }
@@ -224,13 +236,25 @@ summary { cursor:pointer; font-weight:600 }
 .timecodes ol:last-child { padding-bottom:14px }
 .timecodes a { display:flex; gap:14px; align-items:baseline; padding:7px 0; line-height:1.4 }
 .timecodes a span { flex:none; font-size:15px; font-variant-numeric:tabular-nums; font-weight:600 }
-.license { margin:36px 0 0; background:#edf2ef; border:0; border-radius:12px; padding:0; font:16px/1.55 "Segoe UI",sans-serif }
+.license { margin:36px 0 0; scroll-margin-top:24px; background:#edf2ef; border:0; border-radius:12px; padding:0; font:16px/1.55 "Segoe UI",sans-serif }
 .license summary { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; padding:14px 18px }
 .license summary::-webkit-details-marker { display:none }
 .license summary::before { content:""; width:7px; height:7px; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(-45deg) }
 .license[open] summary::before { transform:rotate(45deg) }
 .license summary span { color:var(--accent); margin-left:auto; white-space:nowrap }
 .license p { margin:0; padding:0 18px 12px }
+.attribution-heading { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px }
+.attribution-heading button {
+ cursor:pointer; padding:6px 10px; border:1px solid #a2c6bb; border-radius:6px;
+ background:#fcfbf7; color:var(--accent); font:600 14px/1.4 "Segoe UI",sans-serif
+}
+.attribution-heading button:hover, .attribution-heading button:focus-visible { background:#dcece5; border-color:var(--accent) }
+.copy-fallback textarea { display:block; margin-top:8px; width:100%; padding:8px; color:inherit; font:inherit }
+@media (max-width:375px) {
+ .license p, .license summary { padding-inline:12px }
+ .attribution-heading { font-size:14px; column-gap:6px }
+ .attribution-heading button { padding-inline:6px }
+}
 .pager { display:flex; gap:18px; flex-wrap:wrap; justify-content:space-between; border-top:1px solid var(--rule); margin-top:36px; padding-top:20px; font-size:16px }
 .bar:has(+ iframe) { flex-direction:column; align-items:flex-start; gap:8px; margin-bottom:0 }
 iframe { width:100%; height:76vh; border:1px solid var(--rule); margin-top:22px; background:white }

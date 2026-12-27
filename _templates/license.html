@@ -1,0 +1,13 @@
+<details class="license" id="license">
+  <summary>
+    <strong>© {{ text.author }}</strong>
+    <span>{{ text.license_label }}</span>
+  </summary>
+  <p>Вы можете копировать, переводить, перерабатывать и распространять этот текст в некоммерческих целях. Укажите авторство, дайте ссылки на <a href="{{ text.original_url }}">оригинал</a> и <a href="{{ text.license_url }}" rel="license">лицензию {{ text.license_label }}</a>. Если вы перевели или изменили текст, отметьте это.</p>
+  <p>Для коммерческого использования нужно моё разрешение.</p>
+  {% if is_script|default(false) %}
+  <p>Лицензия распространяется только на авторский текст сценария. Она не охватывает видеозапись, иллюстрации и цитаты из чужих работ.</p>
+  {% endif %}
+  <p class="attribution-heading"><strong>Как указать авторство</strong></p>
+  <p class="attribution">© {{ text.author }}. {% if is_script|default(false) %}Сценарий к видео {% endif %}<a href="{{ text.original_url }}">«{{ text.title }}»</a>. Лицензия <a href="{{ text.license_url }}" rel="license">{{ text.license_label }}</a>.</p>
+</details>

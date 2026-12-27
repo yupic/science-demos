@@ -1,3 +1,10 @@
+---
+author: Юрий Пищальников
+license: CC-BY-NC-4.0
+license_url: https://creativecommons.org/licenses/by-nc/4.0/deed.ru
+original_url: https://yupic.github.io/science-demos/video/04/script.html
+---
+
 # Вступление
 
 Вы никогда не задумывались, почему в большой психиатрии всего несколько тяжелых диагнозов, хотя наш мозг устроен невероятно сложно? Аутизм, шизофрения, биполярка, ОКР… и всё.
