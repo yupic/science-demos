@@ -22,16 +22,17 @@
 <div class="grid home-grid">
 <div class="home-sections">
 <section>
-<div class="bar"><h2><a href="articles/index.html">Статьи</a></h2>{% if articles %}<a href="articles/index.html">Все статьи →</a>{% endif %}</div>
+<a class="bar" href="articles/index.html"><h2>Статьи</h2>{% if articles %}<span aria-hidden="true">Все статьи →</span>{% endif %}</a>
 {% if articles %}{% with articles=articles[:2] %}{% include "rows.html" %}{% endwith %}
 {% else %}<p>Здесь будут все мои опубликованные статьи, в том числе публикации из Telegram</p>{% endif %}
 </section>
 <section>
-<div class="bar"><h2><a href="translations.html">Переводы</a></h2>{% if translations %}<a href="translations.html">Все переводы →</a>{% endif %}</div>
+<a class="bar" href="translations.html"><h2>Переводы</h2>{% if translations %}<span aria-hidden="true">Все переводы →</span>{% endif %}</a>
 {% with translations=translations[:2] %}{% include "translation-rows.html" %}{% endwith %}
 </section>
 </div>
-<section><div class="bar"><h2><a href="video/index.html">Видео</a></h2><a href="video/index.html">Все видео →</a></div>
+<section class="home-video">
+<a class="bar" href="video/index.html"><h2>Видео</h2><span aria-hidden="true">Все видео →</span></a>
 <a class="row video-row" href="video/04/index.html">
   <span class="video-cover"><img src="video/04/cover.jpg" width="1280" height="720" alt=""><span class="duration" title="Длительность">1:15:09</span></span>
   <div><small>5 марта 2026</small><h3>{{ metaphor_title }}</h3></div></a>
@@ -46,11 +47,10 @@
   <div><small>31 октября 2025</small><h3>Аутизм — не то, что вы думаете</h3></div></a>
 </section>
 <section class="standalone">
-<div class="bar"><h2><a href="demos/index.html">Демонстрации</a></h2></div>
+<a class="bar" href="demos/index.html"><h2>Демонстрации</h2><span aria-hidden="true">Все<span> демонстрации</span> →</span></a>
 <div class="grid"><a class="row" href="demos/height.html"><div><h3>Полигенность: рост</h3></div></a>
 <a class="row" href="demos/giraffe.html"><div><h3>Эволюция шеи жирафа</h3></div></a>
 </div>
-<a href="demos/index.html">Все демонстрации →</a>
 </section>
 </div>
 {%- endblock %}

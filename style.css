@@ -102,17 +102,26 @@ article sup a[href="#terms-note"] { padding:0 2px; font-weight:bold; text-decora
  .short .episode-intro { grid-template-columns:min(38%,124px) minmax(135px,348px) }
 }
 .home-sections p, .notice { margin:0; color:var(--muted) }
-.home-sections section + section { margin-top:28px }
-.home-sections section + section, .home-grid .standalone { border-top:1px solid var(--rule); padding-top:28px }
-.home-sections .bar, .home-grid .standalone .bar { margin-bottom:10px }
 .hero p:last-child { margin-bottom:0 }
-.grid.home-grid { row-gap:28px }
-.home-grid .standalone .grid { grid-template-columns:1fr; gap:0 }
+.grid.home-grid { gap:28px 4%; align-items:start; --inset:clamp(14px,2vw,22px) }
+.home-sections { display:grid; gap:28px }
+.home-grid .standalone { container-type:inline-size }
+.home-grid section { background:linear-gradient(#f2f9f5 66px, #f2f9f500 100%); border-radius:16px }
+.home-grid .bar { align-items:baseline; margin:0; padding:14px var(--inset); border-radius:16px 16px 0 0; background:#d9eee5 }
+.home-grid .bar h2 { color:var(--ink) }
+.home-grid .bar:hover { background:#c9e6da; text-decoration:none }
+.home-grid .bar > :hover { text-decoration:underline }
+.home-grid .bar:focus-visible { outline:3px solid var(--accent); outline-offset:-3px }
+.home-grid .row, .home-sections p { margin:0 var(--inset); padding:18px 0; border:0 }
+.home-grid .row + .row { border-top:1px solid rgb(22 47 50 / 16%) }
+.home-grid .standalone .grid { grid-template-columns:1fr; gap:0; padding:9px 0 }
 .home-grid .standalone .row { border:0; padding:9px 0; gap:12px }
 .home-grid .standalone .row::before { content:""; width:6px; height:6px; flex:none; border-radius:50%; background:var(--accent) }
-.home-grid .standalone > a { display:inline-block; margin-top:12px }
+@container (max-width:460px) {
+ .standalone .bar span span { display:none }
+}
 @media(min-width:901px){
- .home-grid > section:not(.standalone) { grid-column:2; grid-row:1 / span 2 }
+ .home-video { grid-column:2; grid-row:1 / span 2 }
  .home-grid { grid-template-rows:auto 1fr }
 }
 .catalog { max-width:1000px; margin:auto }
@@ -279,9 +288,6 @@ iframe.episode-demo { height:auto; aspect-ratio:1; max-height:800px }
 article iframe.running-graph { display:block; height:auto; aspect-ratio:1; margin:0; border:0 }
 @media(max-width:900px){
  .grid {grid-template-columns:1fr; gap:32px}
- .home-grid > section:not(.standalone) { border-top:1px solid var(--rule); padding-top:28px }
- .home-grid .video-row:first-of-type { border:0; padding-top:0 }
- .home-grid .video-row:last-child { padding-bottom:0 }
  .hero section {width:54%}
  .hero-art {width:46%}
  header,nav,footer,.actions { gap:16px }

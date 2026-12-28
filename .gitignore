@@ -3,3 +3,4 @@
 /articles/drafts/
 __pycache__/
 .venv/
+_docs/site-requirements.md
