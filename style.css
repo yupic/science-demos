@@ -49,6 +49,7 @@ h3 { font-size:24px; line-height:1.26 }
 .bar { margin-bottom:18px; gap:12px }
 .row { display:flex; gap:18px; padding:20px 0; border-top:1px solid var(--rule); align-items:center; color:var(--ink) }
 .row small { display:block; font-size:14px; color:var(--muted); margin-bottom:5px }
+.article-row .featured { margin-left:8px; padding:2px 8px; border-radius:6px; background:#daf1e9; color:var(--accent); font-weight:600; white-space:nowrap }
 .row:hover { color:var(--accent); text-decoration:none }
 .number { font:28px Georgia; color:var(--accent) }
 footer { margin-top:60px; padding:26px 0 36px; border-top:1px solid var(--rule) }

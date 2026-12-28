@@ -1,3 +1,6 @@
 {% for item in articles %}
-<a class="row article-row" href="{{ assets }}{{ item.url }}"><div><small>{{ item.date_label }}</small><h3>{{ item.title }}</h3></div></a>
+<a class="row article-row" href="{{ assets }}{{ item.url }}"><div>
+  <small>{{ item.date_label }}{% if item.get("featured") %} <span class="featured"><span aria-hidden="true">★</span> Избранное</span>{% endif %}</small>
+  <h3>{{ item.title }}</h3>
+</div></a>
 {% endfor %}
