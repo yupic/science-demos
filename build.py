@@ -34,6 +34,8 @@ templates = Environment(
     keep_trailing_newline=True,
 )
 templates.globals.update(
+    lang="ru",
+    site_name="Аутизм: научный взгляд",
     public_url=PUBLIC_URL,
     metaphor_title=METAPHOR_TITLE,
     podcast_script_note=PODCAST_SCRIPT_NOTE,
@@ -131,7 +133,7 @@ def load_translations():
     return sorted(translations, key=lambda item: item["original_date"], reverse=True)
 
 
-def render_with_toc(source):
+def render_with_toc(source, *, lang="ru"):
     tokens = markdown.parse(source)
     toc = []
     first_heading = len(tokens)
@@ -149,9 +151,10 @@ def render_with_toc(source):
     intro = markdown.renderer.render(tokens[:first_heading], markdown.options, {})
     if not toc:
         return intro
+    toc_id, label = ("contents", "Contents") if lang == "en" else ("оглавление", "Оглавление")
     return (
         (f'<div class="text-intro">{intro}</div>\n' if intro else "")
-        + '<details class="script-toc" id="оглавление"><summary>Оглавление</summary>'
+        + f'<details class="script-toc" id="{toc_id}"><summary>{label}</summary>'
         + markdown.render("\n".join(toc))
         + "</details>\n"
         + markdown.renderer.render(tokens[first_heading:], markdown.options, {})
@@ -346,6 +349,20 @@ def build():
             page_path=text["url"], **previews[number]
         )
         output(folder / "script.html").write_text(html, encoding="utf-8")
+
+    # Direct link only. Keep the English script out of episode listings.
+    text, source = read_author_text(VIDEO / "04/script.en.md")
+    html = script_template.render(
+        text=text, lang="en", site_name="Autism: A Scientific Perspective",
+        episode_label="Episode 4", noindex=True, short=False, assets="../../", page_path=text["url"],
+        description=text["description"], preview_image=previews["04"]["preview_image"],
+        notice=(
+            "This is an English translation of the video script. The video, interactive demos "
+            "and most labels in the illustrations are in Russian."
+        ),
+        body=render_with_toc(source, lang="en"),
+    )
+    output(ROOT / text["url"]).write_text(html, encoding="utf-8")
 
     build_section(VIDEO)
     demo_dir = ROOT / "demos"

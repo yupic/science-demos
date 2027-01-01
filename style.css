@@ -200,6 +200,7 @@ article sup a[href="#terms-note"] { padding:0 2px; font-weight:bold; text-decora
 .episode-script img { display:block; margin:auto }
 .episode-script a[href^="demos/"]:has(> img) { display:block; text-align:center; font:16px/1.5 "Segoe UI",sans-serif; text-decoration:underline; text-underline-offset:3px }
 .episode-script a[href^="demos/"] > img { margin-bottom:8px }
+.notice + .script-toc { margin-top:1.2em }
 .script-toc ul { padding-left:1.2em; margin:0 }
 .script-toc li { margin-top:6px }
 .script-toc a { text-decoration:none }

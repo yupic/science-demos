@@ -1,2 +1,2 @@
-<a class="license-badge" href="#license" aria-label="Условия использования текста по лицензии {{ text.license_label }}">{{ text.license_label }} <span aria-hidden="true">↓</span></a>
+<a class="license-badge" href="#license" aria-label="{{ 'Terms of use under' if lang == 'en' else 'Условия использования текста по лицензии' }} {{ text.license_label }}">{{ text.license_label }} <span aria-hidden="true">↓</span></a>
 <script defer src="{{ assets }}license.js"></script>

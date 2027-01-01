@@ -3,6 +3,13 @@
     <strong>© {{ text.author }}</strong>
     <span>{{ text.license_label }}</span>
   </summary>
+  {% if lang == "en" -%}
+  <p>You may copy, translate, adapt and share this text for non-commercial purposes. Credit the author, link to the <a href="{{ text.original_url }}">Russian original</a> and the <a href="{{ text.license_url }}" rel="license">{{ text.license_label }} licence</a>, and indicate any changes, including translation.</p>
+  <p>Please ask my permission for commercial use.</p>
+  <p>The licence covers only the script I wrote. It excludes the video, illustrations and quotations from other works.</p>
+  <p class="attribution-heading"><strong>How to credit the author</strong></p>
+  <p class="attribution">© {{ text.author }}. English translation of the video script <a href="{{ text.original_url }}">“{{ text.title }}”</a>. Licensed under <a href="{{ text.license_url }}" rel="license">{{ text.license_label }}</a>.</p>
+  {% else -%}
   <p>Вы можете копировать, переводить, перерабатывать и распространять этот текст в некоммерческих целях. Укажите авторство, дайте ссылки на <a href="{{ text.original_url }}">оригинал</a> и <a href="{{ text.license_url }}" rel="license">лицензию {{ text.license_label }}</a>. Если вы перевели или изменили текст, отметьте это.</p>
   <p>Для коммерческого использования нужно моё разрешение.</p>
   {% if is_script|default(false) %}
@@ -10,4 +17,5 @@
   {% endif %}
   <p class="attribution-heading"><strong>Как указать авторство</strong></p>
   <p class="attribution">© {{ text.author }}. {% if is_script|default(false) %}Сценарий к видео {% endif %}<a href="{{ text.original_url }}">«{{ text.title }}»</a>. Лицензия <a href="{{ text.license_url }}" rel="license">{{ text.license_label }}</a>.</p>
+{% endif -%}
 </details>

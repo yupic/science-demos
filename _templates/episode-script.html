@@ -2,25 +2,25 @@
 {% set active = "video" %}
 {% set title = text.title %}
 {% set is_script = true %}
-{% block title %}Сценарий · {{ title }}{% endblock %}
+{% block title %}{{ "Video script" if lang == "en" else "Сценарий" }} · {{ title }}{% endblock %}
 {% block metadata %}
   <meta name="author" content="{{ text.author }}">
 {% endblock %}
 {% block content -%}
-<div class="crumb"><a href="../../index.html">Главная</a><span>›</span><a href="../index.html">Видео</a><span>›</span><a href="index.html">{{ title }}</a><span>›</span>Сценарий</div>
+<div class="crumb"><a href="../../index.html">{{ "Home" if lang == "en" else "Главная" }}</a><span>›</span><a href="../index.html">{{ "Videos" if lang == "en" else "Видео" }}</a><span>›</span><a href="index.html">{{ episode_label|default(title) }}</a><span>›</span>{{ "Script" if lang == "en" else "Сценарий" }}</div>
 <article class="episode-script">
 <div class="script-intro{% if short %} short{% endif %}">
   <div class="label">
-    <span>Сценарий к видео</span>
+    <span>{{ "Video script" if lang == "en" else "Сценарий к видео" }}</span>
     {% include "license-badge.html" %}
   </div>
   <h1>{{ title }}</h1>
   <img src="cover.jpg" width="{{ 360 if short else 1280 }}" height="{{ 640 if short else 720 }}" alt="">
-  <a class="script-link" href="index.html">К видео и материалам →</a>
+  <a class="script-link" href="index.html">{{ "Video and resources (in Russian)" if lang == "en" else "К видео и материалам" }} →</a>
 </div>
 {% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
 {{ body | safe }}
 {% include "license.html" %}
-<div class="pager"><a href="index.html">← К выпуску и материалам</a></div>
+<div class="pager"><a href="index.html">← {{ "Video and resources (in Russian)" if lang == "en" else "К выпуску и материалам" }}</a></div>
 </article>
 {%- endblock %}

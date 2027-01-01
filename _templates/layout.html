@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% endblock %} · Аутизм: научный взгляд</title>
+  <title>{% block title %}{% endblock %} · {{ site_name }}</title>
+  {% if noindex|default(false) %}<meta name="robots" content="noindex">
+  {% endif -%}
   {% set preview_title = preview_title|default(self.title()) %}
   {% include "preview.html" %}
   {% block metadata %}{% endblock -%}
@@ -12,13 +14,13 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="{{ assets }}index.html"><i></i>Аутизм: научный взгляд</a>
+  <a class="brand" href="{{ assets }}index.html"><i></i>{{ site_name }}</a>
   <nav>
-    <a href="{{ assets }}series.html"{% if active == "series" %} class="active"{% endif %}>Цикл статей</a>
-    <a href="{{ assets }}articles/index.html"{% if active == "articles" %} class="active"{% endif %}>Статьи</a>
-    <a href="{{ assets }}translations.html"{% if active == "translations" %} class="active"{% endif %}>Переводы</a>
-    <a href="{{ assets }}video/index.html"{% if active == "video" %} class="active"{% endif %}>Видео</a>
-    <a href="{{ assets }}demos/index.html"{% if active == "demos" %} class="active"{% endif %}>Демонстрации</a>
+    <a href="{{ assets }}series.html"{% if active == "series" %} class="active"{% endif %}>{{ "Series" if lang == "en" else "Цикл статей" }}</a>
+    <a href="{{ assets }}articles/index.html"{% if active == "articles" %} class="active"{% endif %}>{{ "Articles" if lang == "en" else "Статьи" }}</a>
+    <a href="{{ assets }}translations.html"{% if active == "translations" %} class="active"{% endif %}>{{ "Translations" if lang == "en" else "Переводы" }}</a>
+    <a href="{{ assets }}video/index.html"{% if active == "video" %} class="active"{% endif %}>{{ "Videos" if lang == "en" else "Видео" }}</a>
+    <a href="{{ assets }}demos/index.html"{% if active == "demos" %} class="active"{% endif %}>{{ "Demos" if lang == "en" else "Демонстрации" }}</a>
   </nav>
 </header>
 <main>

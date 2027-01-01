@@ -13,9 +13,12 @@
   }
 
   const button = document.createElement("button");
+  const english = document.documentElement.lang === "en";
+  const copyLabel = english ? "Copy" : "Скопировать";
   button.type = "button";
-  button.textContent = "Скопировать";
-  button.title = "Скопировать подпись со ссылками на оригинал и лицензию";
+  button.textContent = copyLabel;
+  button.title = english ? "Copy credit with links to the original and the licence"
+    : "Скопировать подпись со ссылками на оригинал и лицензию";
   button.setAttribute("aria-live", "polite");
   license.querySelector(".attribution-heading").append(button);
 
@@ -32,18 +35,19 @@
       } else {
         await navigator.clipboard.writeText(plain.textContent);
       }
-      button.textContent = "Скопировано";
-      resetTimer = setTimeout(() => { button.textContent = "Скопировать"; }, 2000);
+      button.textContent = english ? "Copied" : "Скопировано";
+      resetTimer = setTimeout(() => { button.textContent = copyLabel; }, 2000);
     } catch {
-      button.textContent = "Скопировать";
+      button.textContent = copyLabel;
       const help = document.createElement("p");
       help.className = "copy-fallback";
       const field = document.createElement("textarea");
       field.readOnly = true;
       field.rows = 5;
       field.value = plain.textContent;
-      field.setAttribute("aria-label", "Подпись со ссылками");
-      help.append("Не удалось скопировать автоматически. Скопируйте выделенную подпись вручную.", field);
+      field.setAttribute("aria-label", english ? "Credit with links" : "Подпись со ссылками");
+      help.append(english ? "Couldn’t copy automatically. Please copy the selected text manually."
+        : "Не удалось скопировать автоматически. Скопируйте выделенную подпись вручную.", field);
       credit.after(help);
       field.focus();
       field.select();
